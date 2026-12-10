@@ -6,11 +6,15 @@ ARCHIVO = "tareas.json"
 
 
 def cargar_tareas():
-    """Lee las tareas del archivo; si no existe, devuelve una lista vacia."""
+    """Lee las tareas del archivo; si no existe o esta dañado, devuelve una lista vacia."""
     if not os.path.exists(ARCHIVO):
         return []
-    with open(ARCHIVO, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(ARCHIVO, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except json.JSONDecodeError:
+        print("  Aviso: el archivo de tareas estaba dañado, se empieza con una lista vacia.")
+        return []
 
 
 def guardar_tareas(tareas):
